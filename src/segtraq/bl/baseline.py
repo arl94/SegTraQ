@@ -11,6 +11,7 @@ from rasterio.features import rasterize
 from rasterio.transform import Affine
 
 from .._settings import settings
+from ..constants import SUPPORTED_IMAGE_FEATURES
 from ..utils import _get_genes, _is_background, _Parallel, merge_into_obs, merge_into_uns, merge_into_var
 from .utils import _safe_divide, count_polygons, shapes_to_pixel_grid
 
@@ -739,9 +740,6 @@ def morphological_features(
             df_cell_id_key=cells.index.name,
         )
     return features
-
-
-SUPPORTED_IMAGE_FEATURES = ("mean", "std", "median", "min", "max")
 
 
 def image_features(

@@ -14,6 +14,7 @@ from .constants import (
     DEFAULT_EXCLUDE_GENE_PREFIXES,
     DEFAULT_FILTER_KWARGS,
     SEGTRAQ_CELL_ID_KEY,
+    SUPPORTED_IMAGE_FEATURES,
 )
 from .utils import (
     _check_reserved_kwargs,
@@ -1844,7 +1845,7 @@ class _BLFacade:
     def image_features(
         self,
         channel_names: list[str] | None = None,
-        features: list[str] | tuple[str, ...] = bl.baseline.SUPPORTED_IMAGE_FEATURES,
+        features: list[str] | tuple[str, ...] = SUPPORTED_IMAGE_FEATURES,
         scale: str | None = None,
         band_height: int | None = None,
         inplace: bool = True,
